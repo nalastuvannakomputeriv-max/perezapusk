@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Перезапуск — Сервісний центр у Білій Церкві | Ремонт ПК, ноутбуків, телефонів, планшетів</title>
+  <meta
+    name="description"
+    content="Сервісний центр «Перезапуск» у м. Біла Церква (вул. Павліченко, 63). Професійний ремонт комп'ютерів, ноутбуків, телефонів та планшетів. Телефон: +38 (063) 500-64-83."
+  />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Leaflet Map -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Structured Data (LocalBusiness) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Сервісний центр «Перезапуск»",
+      "description": "Ремонт комп'ютерів, ноутбуків, телефонів та планшетів у м. Біла Церква.",
+      "telephone": "+380635006483",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "вул. Павліченко, 63",
+        "addressLocality": "Біла Церква",
+        "postalCode": "09107",
+        "addressCountry": "UA"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 49.7885941,
+        "longitude": 30.1284105
+      },
+      "hasMap": "https://maps.app.goo.gl/nAKPdUAEESYvemKy8",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "09:00",
+          "closes": "17:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "10:00",
+          "closes": "14:00"
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="Сервісний центр Перезапуск — на головну">
+        <img src="assets/logo.svg" alt="Перезапуск — Сервісний центр" class="brand-logo" width="188" height="74" />
+      </a>
+
+      <nav class="main-nav" aria-label="Головна навігація">
+        <a href="#services">Послуги</a>
+        <a href="#process">Як працюємо</a>
+        <a href="#location">Карта і контакти</a>
+        <a href="#faq">Питання</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="status-pill" id="headerStatusPill" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="headerStatusText">Пн–Пт: 09:00–17:00</span>
+        </div>
+
+        <a href="tel:+380635006483" class="btn btn-primary btn-sm header-phone-btn">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          <span>+38 (063) 500-64-83</span>
+        </a>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          aria-label="Відкрити меню"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <div class="container drawer-inner">
+        <a href="#services" class="drawer-link">Послуги</a>
+        <a href="#process" class="drawer-link">Як працюємо</a>
+        <a href="#location" class="drawer-link">Карта і контакти</a>
+        <a href="#faq" class="drawer-link">Питання</a>
+        <div class="drawer-meta">
+          <a href="tel:+380635006483" class="btn btn-primary btn-full">+38 (063) 500-64-83</a>
+          <a href="https://maps.app.goo.gl/nAKPdUAEESYvemKy8" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">
+            Маршрут на Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <a href="#location" class="location-badge">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span>м. Біла Церква · вул. Павліченко, 63</span>
+          </a>
+
+          <h1>Повертаємо техніку до стабільної роботи — <span class="text-accent">швидко та з гарантією</span></h1>
+
+          <p class="hero-lead">
+            Сервісний центр <strong>«Перезапуск»</strong> виконує професійний ремонт комп'ютерів, ноутбуків,
+            телефонів і планшетів. Проводимо ретельну діагностику та погоджуємо вартість до початку ремонту.
+          </p>
+
+          <div class="hero-cta">
+            <a href="tel:+380635006483" class="btn btn-primary btn-lg">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>Зателефонувати зараз</span>
+            </a>
+
+            <a href="#location" class="btn btn-outline btn-lg">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polygon points="3 11 22 2 13 21 11 13 3 11" />
+              </svg>
+              <span>Точка на карті</span>
+            </a>
+          </div>
+
+          <ul class="hero-highlights">
+            <li>
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Діагностика перед ремонтом</span>
+            </li>
+            <li>
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Чесна вартість без прихованих доплат</span>
+            </li>
+            <li>
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Гарантія на виконані роботи</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right Hero Card: 4 Device Categories + Instant Contact Box -->
+        <aside class="hero-panel" aria-label="Швидкий вибір техніки та контакти">
+          <div class="panel-header">
+            <span class="panel-kicker">Що ми ремонтуємо</span>
+            <span class="panel-live-badge" id="heroLiveBadge">Завантаження графіку...</span>
+          </div>
+
+          <div class="device-tiles">
+            <button type="button" class="device-tile" data-filter-jump="pc">
+              <div class="device-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="2" y="3" width="20" height="14" rx="2" />
+                  <line x1="8" y1="21" x2="16" y2="21" />
+                  <line x1="12" y1="17" x2="12" y2="21" />
+                </svg>
+              </div>
+              <div class="device-text">
+                <strong>Комп'ютери</strong>
+                <span>Збірка, чистка, апгрейд, ремонт</span>
+              </div>
+              <span class="tile-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <button type="button" class="device-tile" data-filter-jump="laptop">
+              <div class="device-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10H4V5z" />
+                  <path d="M2 17h20l-1.5 3h-17L2 17z" />
+                </svg>
+              </div>
+              <div class="device-text">
+                <strong>Ноутбуки</strong>
+                <span>Екрани, охолодження, батареї, плати</span>
+              </div>
+              <span class="tile-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <button type="button" class="device-tile" data-filter-jump="phone">
+              <div class="device-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="6" y="2" width="12" height="20" rx="2.5" />
+                  <line x1="11" y1="18" x2="13" y2="18" />
+                </svg>
+              </div>
+              <div class="device-text">
+                <strong>Телефони</strong>
+                <span>Дисплеї, АКБ, роз'єми, після вологи</span>
+              </div>
+              <span class="tile-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <button type="button" class="device-tile" data-filter-jump="tablet">
+              <div class="device-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="4" y="2" width="16" height="20" rx="2" />
+                  <circle cx="12" cy="18.5" r="0.8" fill="currentColor" />
+                </svg>
+              </div>
+              <div class="device-text">
+                <strong>Планшети</strong>
+                <span>Сенсор, скло, зарядка, прошивка</span>
+              </div>
+              <span class="tile-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div class="panel-footer-card">
+            <div class="panel-contact-row">
+              <div>
+                <span class="meta-label">Телефон майстерні</span>
+                <a href="tel:+380635006483" class="meta-phone">+38 (063) 500-64-83</a>
+              </div>
+              <button type="button" class="btn-copy" data-copy="+380635006483" title="Скопіювати номер">
+                Копіювати
+              </button>
+            </div>
+            <div class="panel-address-row">
+              <span>вул. Павліченко, 63, Біла Церква, 09107</span>
+              <a href="https://maps.app.goo.gl/nAKPdUAEESYvemKy8" target="_blank" rel="noopener noreferrer">
+                Google Maps ↗
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Наші послуги</span>
+            <h2>Ремонтуємо техніку будь-якої складності</h2>
+          </div>
+          <p class="section-subtitle">
+            Оберіть тип пристрою, щоб переглянути перелік основних робіт. Точну вартість та термін виконання
+            майстер озвучує після діагностики.
+          </p>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="service-tabs" role="tablist" aria-label="Фільтр послуг за типом техніки">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-category="all">
+            Усі послуги
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="pc">
+            Комп'ютери
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="laptop">
+            Ноутбуки
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="phone">
+            Телефони
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="tablet">
+            Планшети
+          </button>
+        </div>
+
+        <!-- Services Grid -->
+        <div class="services-grid" id="servicesGrid">
+          <!-- Комп'ютери -->
+          <article class="service-card" data-category="pc">
+            <div class="service-card-top">
+              <span class="service-badge">Комп'ютери</span>
+              <span class="service-tag">Апаратний ремонт</span>
+            </div>
+            <h3>Діагностика та ремонт системних блоків</h3>
+            <p>Пошук несправностей живлення, материнської плати, відеокарти, оперативної пам'яті та накопичувачів.</p>
+            <div class="service-card-foot">
+              <span>Після діагностики</span>
+              <a href="tel:+380635006483" class="service-call-link">Уточнити →</a>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="pc">
+            <div class="service-card-top">
+              <span class="service-badge">Комп'ютери</span>
+              <span class="service-tag">Профілактика</span>
+            </div>
+            <h3>Чистка від пилу та заміна термопасти</h3>
+            <p>Повне очищення корпусу, кулерів та радіаторів, заміна термоінтерфейсу на процесорі й відеокарті.</p>
+            <div class="service-card-foot">
+              <span>Запобігає перегріву</span>
+              <a href="tel:+380635006483" class="service-call-link">Уточнити →</a>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="pc">
+            <div class="service-card-top">
+              <span class="service-badge">Комп'ютери</span>
+              <span class="service-tag">Апгрейд</span>
+            </div>
+            <h3>Модернізація та збірка ПК</h3>
+            <p>Підбір сумісних комплектуючих, встановлення SSD, збільшення ОЗП, заміна блоку живлення та налаштування.</p>
+            <div class="service-card-foot">
+              <span>Під ваші задачі</span>
+              <a href="tel:+380635006483" class="service-call-link">Уточнити →</a>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="pc">
+            <div class="service-card-top">
+              <span class="service-badge">Комп'ютери</span>
+              <span class="service-tag">Програмні роботи</span>
+            </div>
+            <h3>Встановлення ОС, драйверів та ПЗ</h3>
+            <p>Чисте встановлення або відновлення операційної системи, налаштування програм та видалення вірусів.</p>
+            <div class="service-card-foot">
+              <span>Збереження файлів</span>
+              <a href="tel:+380635006483" class="service-call-link">Уточнити →</a>
+            </div>
+          </article>
+
+          <!-- Ноутбуки -->
+          <article class="service-card" data-category="laptop">
+            <div class="service-card-top">
+              <span class="service-badge">Ноутбуки</span>
+              <span class="service-tag">Охолодження</span>
+            </div>
+            <h3>Профілактика системи охолодження</h3>
+            <p>Чистка кулерів і радіаторів, заміна термопасти та термопрокладок для зниження шуму й температур.</p>
+            <div class="service-card-foot">
+              <span>Стабільна робота</span>
+              <a href="tel:+380635006483" class="service-call-link">Уточнити →</a>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="laptop">
+            <div class="service-card-top">
+              <span class="service-badge">Ноутбуки</span>
+              <span class="service-tag">Компоненти</span>
+            </div>
+            <h3>Заміна матриці, клавіатури та батареї</h3>
+            <p>Встановлення нового екрана без битих пікселів, заміна клавіатури, тачпада та зношеного акумулятора.</p>
+            <div class="service-card-foot">
+              <span>Перевірені деталі</span>
+              <a href="tel:+380635006483" class="service-call-link">Уточнити →</a>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="laptop">
+            <div class="service-card-top">
+              <span class="service-badge">Ноутбуки</span>
+              <span class="service-tag">Складний ремонт</span>
+            </div>
+            <h3>Відновлення після залиття та ремонт корпусу</h3>
+            <p>Ультразвукове очищення плати від окислення, заміна роз'ємів живлення, USB-портів та ремонт петель.</p>
+            <div class="service-card-foot">
+              <span>Терміновий прийом</span>
+              <a href="tel:+380635006483" class="service-call-link">Уточнити →</a>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="laptop">
+            <div class="service-card-top">
+              <span class="service-badge">Ноутбуки</span>
+              <span class="service-tag">Прискорення</span>
+            </div>
+            <h3>Встановлення SSD та збільшення пам'яті</h3>
+            <p>Прискорення завантаження й роботи ноутбука з перенесенням системи та важливих даних на новий диск.</p>
+            <div class="service-card-foot">
+              <span>Без втрати даних</span>
+              <a href="tel:+380635006483" class="service-call-link">Уточнити →</a>
+            </div>
+          </article>
+
+          <!-- Телефони -->
+          <article class="service-card" data-category="phone">
+            <div class="service-card-top">
+              <span class="service-badge">Телефони</span>
+              <span class="service-tag">Екран</span>
+            </div>
+            <h3>Заміна дисплея та сенсорного скла</h3>
+            <p>Акуратна заміна розбитого або непрацюючого екрана на смартфонах із перевіркою передачі кольору й тачскріна.</p>
+            <div class="service-card-foot">
+              <span>Якісна збірка</span>
+              <a href="tel:+380635006483" class="service-call-link">Уточнити →</a>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="phone">
+            <div class="service-card-top">
+              <span class="service-badge">Телефони</span>
+              <span class="service-tag">Живлення</span>
+            </div>
+            <h3>Заміна акумулятора та гнізда зарядки</h3>
+            <p>Усунення швидкої розрядки, здуття батареї, ремонт роз'ємів USB Type-C, Lightning та мікро-USB.</p>
+            <div class="service-card-foot">
+              <span>Тест ємності та струму</span>
+              <a href="tel:+380635006483" class="service-call-link">Уточнити →</a>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="phone">
+            <div class="service-card-top">
+              <span class="service-badge">Телефони</span>
+              <span class="service-tag">Волога та звук</span>
+            </div>
+            <h3>Відновлення після води, заміна динаміків</h3>
+            <p>Термінова чистка після потрапляння вологи, заміна розмовного та поліфонічного динаміка, мікрофона, камер.</p>
+            <div class="service-card-foot">
+              <span>Важливо не вмикати</span>
+              <a href="tel:+380635006483" class="service-call-link">Уточнити →</a>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="phone">
+            <div class="service-card-top">
+              <span class="service-badge">Телефони</span>
+              <span class="service-tag">ПЗ та налаштування</span>
+            </div>
+            <h3>Прошивка та усунення програмних збоїв</h3>
+            <p>Відновлення системи при циклічному перезавантаженні, оновлення прошивки, перенесення даних на новий телефон.</p>
+            <div class="service-card-foot">
+              <span>Налаштування під ключ</span>
+              <a href="tel:+380635006483" class="service-call-link">Уточнити →</a>
+            </div>
+          </article>
+
+          <!-- Планшети -->
+          <article class="service-card" data-category="tablet">
+            <div class="service-card-top">
+              <span class="service-badge">Планшети</span>
+              <span class="service-tag">Скло і матриця</span>
+            </div>
+            <h3>Заміна тачскріна та дисплейного модуля</h3>
+            <p>Відновлення зображення й чутливості сенсора після падіння чи тріщин скла на планшетах різних брендів.</p>
+            <div class="service-card-foot">
+              <span>Щільна проклейка</span>
+              <a href="tel:+380635006483" class="service-call-link">Уточнити →</a>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="tablet">
+            <div class="service-card-top">
+              <span class="service-badge">Планшети</span>
+              <span class="service-tag">Автономність</span>
+            </div>
+            <h3>Заміна батареї та контролера живлення</h3>
+            <p>Вирішення проблем, коли планшет не тримає заряд, вимикається на високому відсотку або не заряджається.</p>
+            <div class="service-card-foot">
+              <span>Повне тестування</span>
+              <a href="tel:+380635006483" class="service-call-link">Уточнити →</a>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="tablet">
+            <div class="service-card-top">
+              <span class="service-badge">Планшети</span>
+              <span class="service-tag">Роз'єми</span>
+            </div>
+            <h3>Ремонт роз'єму зарядки, кнопок і шлейфів</h3>
+            <p>Пайка та заміна розхитаних портів живлення, кнопок гучності й увімкнення, відновлення внутрішніх шлейфів.</p>
+            <div class="service-card-foot">
+              <span>Надійна пайка</span>
+              <a href="tel:+380635006483" class="service-call-link">Уточнити →</a>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="tablet">
+            <div class="service-card-top">
+              <span class="service-badge">Планшети</span>
+              <span class="service-tag">Програмний ремонт</span>
+            </div>
+            <h3>Оновлення, прошивка та оптимізація</h3>
+            <p>Відновлення працездатності після невдалих оновлень, налаштування облікових записів та очищення системи.</p>
+            <div class="service-card-foot">
+              <span>Швидка допомога</span>
+              <a href="tel:+380635006483" class="service-call-link">Уточнити →</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="services-callout">
+          <div>
+            <strong>Не знайшли потрібну поломку у списку?</strong>
+            <p>Зателефонуйте нам — підкажемо, чи можемо допомогти саме з вашою моделлю пристрою.</p>
+          </div>
+          <a href="tel:+380635006483" class="btn btn-primary">Подзвонити майстру</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process & Advantages -->
+    <section class="section section-tinted" id="process">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Як ми працюємо</span>
+            <h2>Простий і прозорий процес ремонту</h2>
+          </div>
+          <p class="section-subtitle">
+            Ви завжди знаєте, що відбувається з вашим пристроєм, скільки це коштуватиме та коли його можна забрати.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3>Звернення або візит</h3>
+            <p>Зателефонуйте за номером +38 (063) 500-64-83 або принесіть пристрій на вул. Павліченко, 63.</p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3>Діагностика</h3>
+            <p>Визначаємо точну причину несправності, перевіряємо супутні вузли та оцінюємо терміни.</p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3>Узгодження і ремонт</h3>
+            <p>Називаємо точну вартість і починаємо роботи лише після вашого підтвердження.</p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-num">04</span>
+            <h3>Перевірка та гарантія</h3>
+            <p>Тестуємо пристрій під навантаженням і видаємо справну техніку з гарантією на виконані роботи.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location, Map & Contacts -->
+    <section class="section" id="location">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Розташування та контакти</span>
+            <h2>Де знаходиться сервісний центр «Перезапуск»</h2>
+          </div>
+          <p class="section-subtitle">
+            Чекаємо на вас у м. Біла Церква на вул. Павліченко, 63. На карті нижче відмічена точна точка входу.
+          </p>
+        </div>
+
+        <div class="location-grid">
+          <!-- Map Box -->
+          <div class="map-card">
+            <div class="map-toolbar">
+              <div class="map-switcher" role="tablist" aria-label="Режим відображення карти">
+                <button type="button" class="map-tab active" data-map-mode="leaflet" role="tab" aria-selected="true">
+                  Інтерактивна карта
+                </button>
+                <button type="button" class="map-tab" data-map-mode="google" role="tab" aria-selected="false">
+                  Google Карти
+                </button>
+              </div>
+
+              <div class="map-toolbar-actions">
+                <button type="button" class="btn-map-recenter" id="recenterMapBtn" title="Повернути карту до мітки сервісного центру">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
+                  </svg>
+                  <span>Центр на точці</span>
+                </button>
+                <a
+                  href="https://maps.app.goo.gl/nAKPdUAEESYvemKy8"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary btn-sm"
+                >
+                  Прокласти маршрут ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="map-viewport">
+              <div id="leafletMap" class="map-canvas" aria-label="Інтерактивна карта з точкою сервісного центру Перезапуск"></div>
+              <iframe
+                id="googleMapFrame"
+                class="map-canvas"
+                title="Сервісний центр Перезапуск на Google Картах"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                data-src="https://www.google.com/maps?q=49.7885941,30.1284105&z=17&output=embed"
+                hidden
+              ></iframe>
+
+              <div class="map-fallback" id="mapFallback" hidden>
+                <p>Не вдалося завантажити інтерактивну карту.</p>
+                <a
+                  href="https://maps.app.goo.gl/nAKPdUAEESYvemKy8"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary"
+                >
+                  Відкрити точку на Google Maps ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="map-caption">
+              <span>Координати точки: <code>49.788594, 30.128411</code></span>
+              <span>вул. Павліченко, 63, м. Біла Церква, 09107</span>
+            </div>
+          </div>
+
+          <!-- Contacts & Schedule Card -->
+          <div class="contact-card">
+            <div class="contact-block">
+              <span class="contact-label">Телефон</span>
+              <div class="contact-value-row">
+                <a href="tel:+380635006483" class="contact-phone">+38 (063) 500-64-83</a>
+                <button type="button" class="btn-copy" data-copy="+380635006483">Копіювати</button>
+              </div>
+            </div>
+
+            <div class="contact-block">
+              <span class="contact-label">Адреса</span>
+              <p class="contact-address">вул. Павліченко, 63<br />м. Біла Церква, 09107</p>
+              <div class="contact-actions-row">
+                <a
+                  href="https://maps.app.goo.gl/nAKPdUAEESYvemKy8"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-outline btn-sm"
+                >
+                  Відкрити в Google Maps ↗
+                </a>
+                <button type="button" class="btn-copy" data-copy="вул. Павліченко, 63, м. Біла Церква, 09107">
+                  Скопіювати адресу
+                </button>
+              </div>
+            </div>
+
+            <div class="contact-block schedule-block">
+              <div class="schedule-head">
+                <span class="contact-label">Графік роботи</span>
+                <span class="schedule-status" id="cardStatusBadge">Пн–Пт 09:00–17:00</span>
+              </div>
+
+              <ul class="schedule-list" id="scheduleList">
+                <li data-day="1">
+                  <span>Понеділок</span>
+                  <strong>09:00–17:00</strong>
+                </li>
+                <li data-day="2">
+                  <span>Вівторок</span>
+                  <strong>09:00–17:00</strong>
+                </li>
+                <li data-day="3">
+                  <span>Середа</span>
+                  <strong>09:00–17:00</strong>
+                </li>
+                <li data-day="4">
+                  <span>Четвер</span>
+                  <strong>09:00–17:00</strong>
+                </li>
+                <li data-day="5">
+                  <span>Пʼятниця</span>
+                  <strong>09:00–17:00</strong>
+                </li>
+                <li data-day="6">
+                  <span>Субота</span>
+                  <strong>10:00–14:00</strong>
+                </li>
+                <li data-day="0" class="is-closed-day">
+                  <span>Неділя</span>
+                  <strong>Зачинено</strong>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section section-tinted" id="faq">
+      <div class="container faq-container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Часті запитання</span>
+            <h2>Відповіді перед візитом</h2>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Чи потрібно записуватися заздалегідь?</summary>
+            <p>
+              Попередній запис не обов'язковий — ви можете принести пристрій у будь-який зручний час згідно з графіком
+              роботи. Якщо хочете уточнити наявність конкретної деталі (наприклад, дисплея чи батареї), краще
+              зателефонувати за номером +38 (063) 500-64-83 перед візитом.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Скільки триває діагностика та ремонт?</summary>
+            <p>
+              Прості роботи (чистка ноутбука, заміна термопасти, встановлення ПЗ, заміна батареї) зазвичай виконуються
+              найшвидше — часто в межах одного робочого дня. Складніші випадки після залиття чи з ремонтом плати
+              потребують додаткового тестування, про що майстер попереджає одразу.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Чи збережуться дані на комп'ютері або телефоні?</summary>
+            <p>
+              Під час апаратного ремонту дані на накопичувачах зазвичай не зачіпаються. Якщо планується перевстановлення
+              системи чи заміна диска, ми заздалегідь попереджаємо та допомагаємо зберегти важливі файли.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Як легко знайти сервісний центр на вул. Павліченко, 63?</summary>
+            <p>
+              Натисніть кнопку «Прокласти маршрут» у розділі карти або відкрийте
+              <a href="https://maps.app.goo.gl/nAKPdUAEESYvemKy8" target="_blank" rel="noopener noreferrer">
+                точку в Google Maps
+              </a>
+              — навігатор приведе вас точно до будівлі на вул. Павліченко, 63 у Білій Церкві.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo-dark.svg" alt="Перезапуск — Сервісний центр" class="footer-logo" width="180" height="71" />
+        <p>Ремонт комп'ютерів, ноутбуків, телефонів та планшетів у Білій Церкві.</p>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <h4>Навігація</h4>
+          <a href="#services">Послуги</a>
+          <a href="#process">Як ми працюємо</a>
+          <a href="#location">Карта та адреса</a>
+          <a href="#faq">Часті запитання</a>
+        </div>
+
+        <div>
+          <h4>Контакти</h4>
+          <a href="tel:+380635006483">+38 (063) 500-64-83</a>
+          <span>вул. Павліченко, 63, м. Біла Церква, 09107</span>
+          <a href="https://maps.app.goo.gl/nAKPdUAEESYvemKy8" target="_blank" rel="noopener noreferrer">
+            Точка на Google Maps ↗
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© <span id="currentYear"></span> Сервісний центр «Перезапуск». Усі права захищено.</span>
+      <span>Пн–Пт 09:00–17:00 · Сб 10:00–14:00 · Нд зачинено</span>
+    </div>
+  </footer>
+
+  <!-- Mobile sticky CTA bar -->
+  <div class="mobile-sticky-bar" aria-label="Швидкі дії">
+    <a href="tel:+380635006483" class="btn btn-primary">Подзвонити</a>
+    <a href="#location" class="btn btn-outline">На карті</a>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="script.js"></script>
+</body>
+</html>

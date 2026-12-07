@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#2B62B3" />
+  <path
+    d="M 20 45
+       C 31 52, 47 47, 49 33
+       C 51 20, 40 12, 26 17
+       L 28 11
+       L 16 21
+       L 31 26
+       L 28 21
+       C 38 17, 45 23, 44 33
+       C 43 43, 31 48, 20 45 Z"
+    fill="#FFFFFF"
+  />
+  <text x="17" y="40" font-family="Arial, sans-serif" font-size="20" font-weight="800" fill="#FFFFFF">П</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 162" fill="none" role="img" aria-label="Перезапуск — Сервісний центр">
+  <path
+    d="M 218 139
+       C 288 159, 380 137, 384 82
+       C 388 30, 330 6, 262 24
+       L 268 9
+       L 222 40
+       L 276 52
+       L 269 37
+       C 324 23, 364 44, 361 82
+       C 358 126, 284 147, 218 139 Z"
+    fill="#60A5FA"
+  />
+  <text
+    x="16"
+    y="102"
+    font-family="'Manrope', 'Inter', 'Segoe UI', Arial, sans-serif"
+    font-size="54"
+    font-weight="800"
+    letter-spacing="-1.2"
+  >
+    <tspan fill="#FFFFFF">Пере</tspan><tspan fill="#60A5FA">запуск</tspan>
+  </text>
+  <line x1="18" y1="125" x2="86" y2="125" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round" />
+  <text
+    x="94"
+    y="131"
+    font-family="'Inter', 'Segoe UI', Arial, sans-serif"
+    font-size="20"
+    font-weight="400"
+    fill="#CBD5E1"
+  >Сервісний центр</text>
+</svg>
